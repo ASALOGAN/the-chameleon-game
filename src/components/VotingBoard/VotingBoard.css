@@ -1,0 +1,208 @@
+/* Voting Board Container */
+.voting-board-grid {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 24px 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* Title */
+.voting-card-title {
+  text-align: center;
+  margin-bottom: 20px;
+  font-family: "Permanent Marker", cursive;
+  font-size: 22px;
+  color: #327399;
+}
+
+/* Voting Cards Grid */
+.voting-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  justify-items: center;
+  gap: 20px;
+}
+
+/* Individual Card */
+.voter-card {
+  width: 100%;
+  max-width: 160px;
+  height: 160px;
+  perspective: 1000px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+/* Flip animation container */
+.voter-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s ease-in-out;
+  transform-style: preserve-3d;
+}
+
+/* Flip effect */
+.voter-card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+/* Front and Back Faces */
+.voter-card-front,
+.voter-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  backface-visibility: hidden;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Front of the card */
+.voter-card-front {
+  background-color: #e3e26c;
+}
+
+/* Back of the card */
+.voter-card-back {
+  background-color: #e3e26c;
+  transform: rotateY(180deg);
+}
+
+/* Profile Picture */
+.player-profile-pic {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ccc;
+  margin-bottom: 10px;
+}
+
+/* Player Name */
+.player-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  text-align: center;
+  word-wrap: break-word;
+  max-width: 100%;
+  margin-bottom: 6px;
+}
+
+/* Revealed Vote Text */
+.revealed-voter {
+  font-family: "Permanent Marker", cursive;
+  font-size: 20px;
+  color: #327399;
+  text-align: center;
+  padding: 6px 10px;
+  word-wrap: break-word;
+}
+
+/* Vote Input Section */
+.vote-input-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 0 12px;
+}
+
+/* Dropdown */
+.vote-select {
+  padding: 10px 14px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Vote Submit Button */
+.submit-vote-btn {
+  padding: 10px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  background-color: #327399;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.submit-vote-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.submit-vote-btn:hover:not(:disabled) {
+  background-color: #285c7e;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .voter-card {
+    height: 150px;
+  }
+
+  .player-profile-pic {
+    width: 50px;
+    height: 50px;
+  }
+
+  .player-name {
+    font-size: 13px;
+  }
+
+  .revealed-voter {
+    font-size: 18px;
+  }
+
+  .submit-vote-btn,
+  .vote-select {
+    font-size: 14px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .voting-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .voter-card {
+    height: 140px;
+  }
+
+  .player-profile-pic {
+    width: 45px;
+    height: 45px;
+  }
+
+  .player-name {
+    font-size: 12px;
+  }
+
+  .revealed-voter {
+    font-size: 16px;
+  }
+
+  .submit-vote-btn,
+  .vote-select {
+    width: 100%;
+  }
+}

@@ -1,0 +1,30 @@
+/* Grid layout for players */
+.player-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 per row on large screens */
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+/* Medium screens: 2 per row */
+@media (max-width: 1024px) {
+  .player-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Small screens: 1 per row */
+@media (max-width: 600px) {
+  .player-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* No players message */
+.no-players {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #555;
+  padding: 1rem 0;
+}

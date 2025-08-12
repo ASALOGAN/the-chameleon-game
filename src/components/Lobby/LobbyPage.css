@@ -1,0 +1,80 @@
+.lobby-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: repeating-conic-gradient(#7eb978 0 25%, #e3e26c 0 50%) 50% / 20px
+    20px;
+}
+
+.lobby-box {
+  background-color: #ffffff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 400px;
+  box-sizing: border-box;
+}
+
+.lobby-title {
+  text-align: center;
+  font-size: 22px;
+  color: #327399;
+  margin-bottom: 26px;
+  font-family:Permanent Marker, cursive;
+}
+
+.host-button {
+  width: 100%;
+  padding: 12px;
+  background-color: #6b46c1;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+
+.join-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 10px;
+}
+
+.join-title {
+  font-size: 22px;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.join-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: nowrap;
+  width: 100%;
+  justify-content: center;
+}
+
+.join-input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  min-width: 50%;
+}
+
+.join-button {
+  padding: 10px 16px;
+  background-color: #e3e26c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}

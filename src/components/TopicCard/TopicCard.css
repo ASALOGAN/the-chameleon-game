@@ -1,0 +1,167 @@
+.topic-card-grid {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  position: relative;
+  overflow: visible;
+  z-index: 0;
+}
+
+.topic-card-title {
+  font-family: "Permanent Marker", cursive;
+  font-size: 24px;
+  color: #327399;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.topic-card-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  table-layout: fixed;
+}
+
+.topic-card-table td {
+  padding: 10px;
+  font-size: 16px;
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  position: relative;
+  min-width: 60px;
+  max-width: 120px;
+  vertical-align: middle;
+  height: 50px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+}
+
+.topic-card-table tr:nth-child(2n) td:nth-child(odd),
+.topic-card-table tr:nth-child(odd) td:nth-child(2n) {
+  background-color: #7ff7dd;
+}
+
+.word-cell {
+  position: relative;
+  z-index: 1;
+}
+
+.word-content {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+/* 🎯 Tooltip core */
+.floating-tooltip {
+  position: absolute;
+  background-color: white;
+  color: #333;
+  padding: 6px 8px;
+  font-size: 13px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  white-space: normal;
+  max-width: 160px;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* Tooltip alignment modifiers */
+.floating-tooltip.center {
+  transform: translateX(-50%);
+}
+.floating-tooltip.left {
+  transform: translateX(0%);
+}
+.floating-tooltip.right {
+  transform: translateX(-100%);
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .topic-card-title {
+    font-size: 20px;
+  }
+
+  .topic-card-table td {
+    font-size: 14px;
+    min-width: 70px;
+    height: 50px;
+    padding: 8px;
+  }
+
+  .floating-tooltip {
+    font-size: 12px;
+    max-width: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .topic-card-table td {
+    font-size: 13px;
+    padding: 6px;
+    height: auto;
+    min-width: 60px;
+  }
+
+  .topic-card-title {
+    font-size: 18px;
+  }
+
+  .floating-tooltip {
+    font-size: 11px;
+  }
+}
+
+.word-cell.highlight {
+  border: 5px solid #7f10ad;
+}
+
+/* Enhanced highlights for chameleon guessing and result mode */
+.word-cell.highlight-green {
+  border: 4px solid #28a745; /* Green border for correct guess */
+  background-color: rgba(40, 167, 69, 0.2) !important; /* Slightly more opaque for better visibility */
+  box-shadow: 0 0 10px rgba(40, 167, 69, 0.5); /* Add a subtle green glow */
+  transition: all 0.3s ease; /* Smooth transition for hover effects */
+}
+
+.word-cell.highlight-red {
+  border: 4px solid #dc3545; /* Red border for wrong guess */
+  background-color: rgba(220, 53, 69, 0.2) !important; /* Slightly more opaque for better visibility */
+  box-shadow: 0 0 10px rgba(220, 53, 69, 0.5); /* Add a subtle red glow */
+  transition: all 0.3s ease; /* Smooth transition for hover effects */
+}
+
+.word-cell.highlight-yellow {
+  border: 3px solid #ffcc00; /* Prominent yellow border for better visibility */
+  background-color: rgba(255, 204, 0, 0.5) !important; /* Increased opacity for enhanced visibility */
+  box-shadow: 0 0 10px rgba(255, 204, 0, 0.5); /* Add a subtle yellow glow */
+  transition: all 0.3s ease; /* Smooth transition for hover effects */
+}
+
+.submit-guess-btn {
+  background-color: #007bff; /* Bootstrap primary blue */
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.submit-guess-btn:hover {
+  background-color: #0056b3; /* Darker blue on hover */
+}
+
+.submit-guess-btn:disabled {
+  background-color: #cccccc; /* Gray when disabled */
+  cursor: not-allowed;
+}

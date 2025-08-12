@@ -1,0 +1,56 @@
+.top-right-menu {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end; /* Ensures dropdown aligns to the right */
+}
+
+.hamburger-toggle {
+  font-size: 24px;
+  background: none;
+  border: none;
+  color: #327399;
+  cursor: pointer;
+}
+
+.hamburger-menu {
+  margin-top: 6px;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+  width: max-content;
+}
+
+.hamburger-menu button {
+  padding: 10px 16px;
+  font-size: 15px;
+  font-weight: 500;
+  background-color: #3a7ca5;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+/* Media Queries */
+@media (max-width: 767px) {
+  .desktop-only {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .mobile-only {
+    display: none;
+  }
+}

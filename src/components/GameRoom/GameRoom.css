@@ -1,0 +1,34 @@
+.game-room-error {
+  font-size: 1.5rem;
+  margin-top: 2rem;
+  color: #ff5555;
+  background: repeating-conic-gradient(#7eb978 0 25%, #e3e26c 0 50%) 50% / 20px
+    20px;
+}
+
+.game-room-loading {
+  position: fixed; /* Always centered in viewport */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: transparent; /* No background */
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+}
+
+.game-room-loading img {
+  max-width: 80vw;   /* Fits within viewport width */
+  max-height: 70vh;  /* Fits within viewport height */
+  height: auto;
+  object-fit: contain;
+}
+
+.loading-attribution {
+  display: none; /* Keeps in DOM but hides visually */
+}
+

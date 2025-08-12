@@ -1,0 +1,161 @@
+.scoreboard-grid {
+  background: #e3e26c;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.scoreboard-container {
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  overflow-x: auto; /* Prevent breaking on smaller screens */
+}
+
+.scoreboard-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #222;
+  margin-bottom: 1.2rem;
+}
+
+.scoreboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  /* background-color: #fff; */
+  border-radius: 8px;
+  /* overflow: hidden;
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.08);
+  min-width: 280px; Ensures proper layout on extra small screens */
+}
+
+.scoreboard-table th,
+.scoreboard-table td {
+  padding: 0.6rem 1rem;
+  text-align: left;
+  /* border-bottom: 1px solid #eee; */
+  white-space: nowrap; /* Prevents wrapping in weird ways */
+}
+
+.scoreboard-table th {
+  font-family: "Permanent Marker", cursive;
+  background-color: transparent;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #327399;
+}
+
+.player-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 140px; /* Keeps name from squeezing too much */
+}
+
+.player-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e3e26c;
+  flex-shrink: 0;
+}
+
+.player-name {
+  font-family: "Permanent Marker", cursive;
+  font-weight: bold;
+  font-size: 1rem;
+  color: #222;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.score-cell {
+  font-family: "Permanent Marker", cursive;
+  font-weight: bold;
+  text-align: center;
+  font-size: 1rem;
+  color: #111;
+}
+
+.scoreboard-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Medium screen adjustments */
+@media (max-width: 768px) {
+  .scoreboard-table th,
+  .scoreboard-table td {
+    padding: 0.7rem 0.8rem;
+    font-size: 0.95rem;
+  }
+
+  .player-avatar {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Small screen adjustments */
+@media (max-width: 480px) {
+  .scoreboard-title {
+    font-size: 1.4rem;
+  }
+
+  .scoreboard-table th,
+  .scoreboard-table td {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.85rem;
+  }
+
+  .player-avatar {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* Style for the current player's row */
+.current-player {
+  background-color: rgba(70, 130, 180, 0.2); /* softer blue highlight */
+  transition: background-color 0.3s ease-in-out;
+  border: 2px solid #4682B4; /* add border with consistent accent color */
+  border-radius: 8px; /* rounded border */
+}
+
+.current-player .player-name,
+.current-player .score-cell {
+  color: #4682B4; /* consistent accent color for text */
+  font-weight: bold; /* emphasize the current player's text */
+}
+
+.round-header {
+  font-size: 1.5rem; /* make the font size bigger */
+  font-weight: bold; /* make the text bold */
+  text-align: center; /* center the text */
+  padding: 0.5rem 0; /* add some padding for better spacing */
+}
+
+/* Winner style */
+.winner-player {
+  background-color: rgba(255, 215, 0, 0.3); /* gold highlight */
+  border: 4px solid green;
+  animation: winner-glow 1.5s ease-in-out infinite alternate;
+}
+
+.winner-player .player-name,
+.winner-player .score-cell {
+  color: #b8860b; /* dark goldenrod text */
+  font-weight: bold;
+}
+
+@keyframes winner-glow {
+  0% {
+    box-shadow: 0 0 5px gold;
+  }
+  100% {
+    box-shadow: 0 0 20px gold;
+  }
+}

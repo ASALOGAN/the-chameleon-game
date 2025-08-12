@@ -1,0 +1,27 @@
+#chameleon-game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh; /* Changed from min-height to height */
+  width: 100%;
+  overflow: hidden; /* Prevent scrollbars */
+  box-sizing: border-box;
+  padding: 0; /* Removed default padding that adds extra space */
+   background: repeating-conic-gradient(#7eb978 0 25%, #e3e26c 0 50%) 50% / 20px
+    20px;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  width: 100%;
+  height: 100vh;
+  background-color: #ffffff;
+}
+@media (max-width: 768px) {
+  #chameleon-game {
+    padding: 0;
+  }
+}
